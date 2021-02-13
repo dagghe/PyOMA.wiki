@@ -22,3 +22,7 @@ PyOMA include the following algorithms:
 	2a. Covariance-driven Stochastic Subspace Identification (cov-SSI)
 	
 	2b. Data-driven Stochastic Subspace Identification (dat-SSI)	
+
+# Function Description
+
+A complete description of the functions available in PyOMA can be found in the page [Function Description](https://github.com/dagghe/PyOMA/wiki/Function-Description).
