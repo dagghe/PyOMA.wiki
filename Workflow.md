@@ -1,7 +1,7 @@
 
 # Workflow
 
-![title](https://raw.githubusercontent.com/dagghe/PyOMA/master/Images/Flowchart.png)
+![title](https://raw.githubusercontent.com/dagghe/PyOMA/master/Images/FlowChartPyomaNEW.png)
 
 FDD:
 
