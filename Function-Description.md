@@ -5,9 +5,8 @@
 **SSIcovStaDiag**(*data, fs, br, [ordmax=[None], lim=[(0.01,0.05,0.02,0.1)],
 method=['1']]*)
 
-This function returns a plot of the stabilization diagram, and the results
-organised in a dictionary, for the given data calculated according to the
-Covariance driven Stochastic Sub-space Identification algorithm.
+This function perform the covariance-driven Stochastic sub-Space Identification algorithm.
+The function returns the Stabilization Diagram (Plot) for the given data. Furthermore it returns a dictionary that contains the results needed by the function SSImodEX().
 
 **Parameters**
 
