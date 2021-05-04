@@ -136,16 +136,17 @@ systems: Theory—Implementation—Applications*. Springer Science & Business Me
 
 # pyOMA.SSIModEX
 
-**SSIModEX***(FreQ, Results, [deltaf=[0.05], aMaClim=[0.9]]):*
-
-This function extracts the modal properties (natural frequency, damping, mode
-shape) at the frequency lines listed in FreQ.
+**SSIModEX***(FreQ, Results, [deltaf=[0.05], aMaClim=[0.95]]):*
+   
+This function extracts the modal properties (frequencies, damping ratios, mode shapes) and returns the results organised in a dictionary.
+    
+This function takes as second argument the results from either SSIdatStaDia() or SSIcovStaDia() functions.
 
 **Parameters**
 
--   **FreQ: list/array of float**
+-   **FreQ: array (or list)**
 
-Mono dimensional array that contains the frequencies that will be extracted.
+Array containing the frequencies, identified from the stabilisation diagram, which we want to extract.
 
 -   **Results: dict**
 
@@ -153,9 +154,7 @@ Dictionary of results (returned by either SSIcovStaDiag or SSIdatStaDiag).
 
 -   **deltaf: float, optional**
 
-For each frequency line specified in FreQ the quantities “FreQ[k] + deltaf” and
-“FreQ[k] – deltaf” define the limits where the routine search for the reference
-modal shape.
+Tolerance to use when searching for FreQ[i] in the results. Default to 0.05.
 
 -   **aMaClim: float, optional**
 
@@ -167,15 +166,7 @@ properties.
 
 -   **Results: dictionary**
 
-Dictionary that contains the results in terms of modal properties.
-
-The dictionary is organised as follows:
-
--   Results['Frequencies'] = Freq: frequencies (undamped).
-
--   Results['Damping'] = Damp: damping.
-
--   Results['Mode Shapes'] = Fi.T: mode shapes.
+Dictionary containing the modal properties (frequencies, damping ratios, mode shapes) of the system.
 
 References
 
