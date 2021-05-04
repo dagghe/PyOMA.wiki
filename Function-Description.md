@@ -10,52 +10,41 @@ The function returns the Stabilization Diagram (Plot) for the given data. Furthe
 
 **Parameters**
 
--   **data: array of float**
-
-Bidimensional array Nxl where N=number of sampled data, and l=number of output
-channels. Each channel is a time series of measurement values.
-
--   **fs: float**
-
-Sampling frequency of the time series.
-
--   **br: int**
-
-Number of block rows.
-
--   **ordmax: int, optional**
-
-Specifies the maximum order of the model for the construction of the
-stabilisation diagram. If *None* the maximum allowable model order is used
-(ordmax = br\*l, br=number of block rows, l=number of channels). If specified,
-ordmax, must be lower to the maximum allowable model order.
-
--   **lim: tuple of float, optional**
-
-Limits used in the construction of the stabilisation diagrams. The poles
-associated to a given model order are compared with those obtained from a
-one-order lower model. Only the poles that fulfil the (first 3) stability
-requirements: \|f(n)-f(n+1)\|/f(n) \< 0.01, \|x(n)- x (n+1)\|/ x (n) \< 0.05,
-\|f(n)- f (n+1)\|/ f (n) \< 0.02 are labelled as stable in the plot. The last
-limit (0.1 by Default) is used to remove all the poles that have a damping above
-the specified limit.
-
--   **method: {‘1’, ’2’}, optional**
-
-Method to estimate the *state matrix* [A]. Method ‘1’ is based on the
-decomposition property of the one-lag shifted Toeplitz matrix, and is basically
-equivalent to the “NExT-ERA” method. In Method ‘2’ the so-called Balanced
-Realization (BR) Cov-SSI procedure is adopted: the state matrix [A] is estimated
-by exploiting the shift structure of the observability matrix, and using
-identity matrices as weighting matrices.
-
-**Returns**
-
--   **fig1: Figure**
-
-A matplotlib Figure with a plot of the stabilisation diagram.
-
--   **Results: dictionary**
+data : 2D array  
+	The time history records (N°data points x N°channels).  
+fs : float  
+	The sampling frequency.  
+br : integer  
+	The number of block rows (time shifts).  
+ordmax : None or integer  
+	The maximum model order to use in the construction of the   
+	stabilisation diagram. None (default) is equivalent to the maximum   
+	allowable model order equal to br*data.shape[1].  
+lim : tuple  
+	Limit values to use for the stability requirements of the poles. The   
+	first three values are used to check the stability of the poles.  
+		- Frequency: (f(n)-f(n+1))/f(n) < lim[0] (default to 0.01)  
+		- Damping: (xi(n)-xi(n+1))/xi(n) < lim[1] (default to 0.05)  
+		- Mode shape: 1-MAC((phi(n),phi(n+1)) < lim[2] (default to 0.02)  
+	The last value (lim[3]) is used to remove all the poles that have a  
+	higher damping ratio (default to 0.1, N.B. in structural dynamics  
+	we usually deal with underdamped system)  
+method : "1" or "2"  
+	Method to use in the estimation of the state matrix A:  
+		- method "1" (default) : the first method takes advantages of the   
+								 shift structrure of the observability  
+								 matrix.  
+		- method "2" : the second method is based on the decomposition   
+					   property of the one-lag shifted Toeplitz matrix.  
+-------  
+Returns  
+-------  
+fig1 : matplotlib figure  
+	Stabilisation diagram.   
+	Take advantage of the mplcursors module to identify the stable poles.  
+Results : dictionary  
+	Dictionary of results.  
+	This dictionary will be passed as argument to the SSImodEX() function.  
 
 Dictionary that collects the results of the identification algorithm (poles and
 mode shapes) and that is passed further to the SSIModEx function.
