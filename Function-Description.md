@@ -23,6 +23,24 @@ Second mode shape vector (or matrix).
 
 Modal Assurance Criterion
 
+# pyOMA.Exdata
+
+**Exdata***():*
+
+This function generates a time history of acceleration for a 5 DOF system.
+    
+The function returns a (360001,5) array and a tuple containing: the natural frequencies of the system (fn = (5,) array); the unity displacement normalised mode shapes matrix (FI_1 = (5,5) array); and the damping ratios (xi = float)
+
+**Returns**
+
+-   **acc : 2D array**
+
+Time histories of the 5 DOF of the system.  
+
+-   **(fn, FI_1, xi) : tuple**
+Tuple containing the natural frequencies (fn), the mode shape matrix (FI_1), and the damping ratio (xi) of the system.
+
+
 # pyOMA.SSIcovStaDiag
 
 **SSIcovStaDiag**(*data, fs, br, [ordmax=[None], lim=[(0.01,0.05,0.02,0.1)],
