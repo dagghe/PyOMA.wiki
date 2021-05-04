@@ -253,37 +253,30 @@ systems: Theory—Implementation—Applications*. Springer Science & Business Me
 
 **FDDmodEX***(FreQ, Results, [ndf=[2]]):*
 
-This function extracts the modal properties (natural frequency and mode shape)
-at the frequency lines listed in FreQ according to the Frequency Domain
-Decomposition algorithm.
+This function returns the modal parameters estimated according to the Frequency Domain Decomposition method.
 
 **Parameters**
 
--   **FreQ: list/array of float**
+-   **FreQ: array (or list)**
 
-Mono dimensional array that contains the frequencies that will be extracted.
+Array containing the frequencies, identified from the singular values plot, which we want to extract.
 
 -   **Results: dict**
 
-Dictionary of results (returned by FDDsvp).
+Dictionary of results obtained from FDDsvp().
 
--   **ndf: int, optional**
+-   **ndf: float, optional**
 
-Number of spectral lines near the k-th element of FreQ where the algorithm
-search for the maximum difference between the first and the second singular
-value.
+Number of spectral lines in the proximity of FreQ[i] where the peak is searched.
 
 **Returns**
+-   **fig1 : figure
+
+Stabilisation diagram
 
 -   **Results: dictionary**
 
-Dictionary that contains the results in terms of modal properties.
-
-The dictionary is organised as follows:
-
--   Results['Frequencies'] = Freq: frequencies (undamped).
-
--   Results['Mode Shapes'] = Fi.T: mode shapes.
+Dictionary of results
 
 References
 
