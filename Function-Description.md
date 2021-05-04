@@ -186,17 +186,16 @@ systems: Theory—Implementation—Applications*. Springer Science & Business Me
 # pyOMA.FDDsvp
 
 **FDDsvp***(data, fs, [df=[0.01], pov=[0.5], window=['hann']]):*
-
-This function returns the plot of the singular values of the PSD matrix, and the
-results organised in a dictionary, for the given data, calculated according to
-Frequency Domain Decomposition algorithm.
+    
+This function perform the Frequency Domain Decomposition algorithm.
+    
+The function return the plot of the singular values of the power spectral density. The cross power spectral density is estimated using scipy.signal.csd() function, which in turn is based on Welch's method. Furthermore it returns a dictionary that contains the results needed by the function FDDmodEX().
 
 **Parameters**
 
--   **data: array of float**
-
-Bidimensional array Nxl where N=number of sampled data, and l=number of output
-channels. Each channel is a time series of measurement values.
+-   **data: array**
+        
+The time history records (Ndata x Nchannels).
 
 -   **fs: float**
 
@@ -204,46 +203,25 @@ Sampling frequency of the time series.
 
 -   **df: float, optional**
 
-Desired frequency resolution of the PSD plot. Default to 0.01[Hz].
+Desired frequency resolution. Default to 0.01 (Hz).
 
 -   **pov: float, optional**
 
-It is the (percentage) overlapping between segments. Default 0.5.
+Percentage of overlap between segments. Default to 50%.
 
 -   **window: str or tuple or array like, optional**
 
-Desired window to use. If window is a string or tuple, it is passed to
-get_window to generate the window values, which are DFT-even by default. See
-get_window for a list of windows and required parameters. If window is
-array_like it will be used directly as the window and its length must be
-nperseg. Defaults to a hann window (descrizione copiata da scipy).
+Desired window to use. Window is passed to scipy.signal's get_window function (see SciPy.org for more info). Default to "hann" which stands for a “Hanning” window.
 
 **Returns**
 
 -   **fig1: Figure**
 
-A matplotlib Figure with a plot of the Singular Value of the PSD matrix.
+Plot of the singular values of the power spectral matrix.
 
 -   **Results: dictionary**
 
-Dictionary that collects the results of the identification algorithm, and that
-is passed further to the FDDModEx function and/or EFDDModEx function.
-
-The dictionary is organised as follows:
-
--   Results['Data'] = {'Data': data}: raw data
-
--   Results['Data']['Samp. Freq.'] = fs: sampling frequency
-
--   Results['Data']['Freq. Resol.'] = df: frequency resolution
-
--   Results['Singular Values'] = S_val: matrix of the singular values of the PSD
-    matrix
-
--   Results['Singular Vectors'] = S_vecl: matrix of the singular vectors of the
-    PSD matrix
-
--   Results['PSD Matrix'] = PSD_matr: PSD matrix
+Dictionary of results to be passed to FDDmodEX()
 
 Notes
 
