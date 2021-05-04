@@ -105,8 +105,8 @@ The last value (lim[3]) is used to remove all the poles that have a higher dampi
 -   **method: {‘1’, ’2’}, optional**
 
 Method to use in the estimation of the state matrix A:
-- method "1" (default) : the first method takes advantages of the shift structrure of the observability matrix.
-- method "2" : the second method is based on the decomposition property of the one-lag shifted Toeplitz matrix.
+- method "1" (default) : the first method uses the kalman state sequence S_(i+1)
+- method "2" : the second method takes advantages of the shift of the observability matrix
 
 **Returns**
 
