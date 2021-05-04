@@ -270,7 +270,7 @@ Dictionary of results obtained from FDDsvp().
 Number of spectral lines in the proximity of FreQ[i] where the peak is searched.
 
 **Returns**
--   **fig1 : figure
+-   **fig1 : figure**
 
 Stabilisation diagram
 
