@@ -295,70 +295,53 @@ systems: Theory—Implementation—Applications*. Springer Science & Business Me
 
 # pyOMA.EFDDmodEX
 
-**EFDDmodEX***(FreQ, Results, [ndf=[2], MAClim=[0.8], sppk=[1], npmax=[15],*
-*method='FSDD']):*
+**EFDDmodEX***(FreQ, Results, [ndf=[2], MAClim=[0.85], sppk=[3], npmax=[20],*
+*method=['FSDD'], plot=[False]):*
 
-This function extracts the modal properties (natural frequency, damping, mode
-shape) at the frequency lines listed in FreQ according to the Enhanced Frequency
-Domain Decomposition algorithm.
+This function returns the modal parameters estimated according to the enhanced version of the Frequency Domain Decomposition method.
 
 **Parameters**
 
--   **FreQ: list/array**
+-   **FreQ: array (or list)**
 
-Mono dimensional array that contains the frequencies that will be extracted.
+Array containing the frequencies, identified from the singular values plot, which we want to extract.
 
 -   **Results: dict**
 
 Dictionary of results (returned by FDDsvp).
 
--   **ndf: int, optional**
+-   **ndf: float, optional**
 
-Number of spectral lines near the k-th element of FreQ where the algorithm
-search for the maximum difference between the first and the second singular
-value.
+Number of spectral lines in the proximity of FreQ[i] where the peak is searched.
 
 -   **MaClim: float, optional**
 
-Modal Assurance Criterion limit value for the extraction of the SDOF bell
-function.
+MAC rejection level for the extraction of the SDOF bell function.
 
 -   **sppk: int, optional**
 
-Number of peaks to skip in the SDOF auto-correlation function for the
-calculations.
+Number of peaks to skip at the beginning of the autocorrelation  function when calculating the damping ratio (through the fit on the log decrement)
 
 -   **npmax: int, optional**
 
-Number of maximum points in the SDOF auto-correlation function to be used in the
-calculations.
+Number of (consecutive) points to use in the autocorrelation function calculating the damping ratio (through the fit on the log decrement)
 
 -   **method: {‘FSDD’, ’EFDD’}, optional**
 
-Method used to estimate the SDOF bell function. Default to ‘FSDD’ uses the
-Frequency Spatial Domain Decomposition algorithm. Method ‘EFDD’ uses the
-classical Enhanced Frequency Domain Decomposition algorithm.
+Method used to extract the SDOF bell function. Default to "FSDD", uses the Frequency Spatial Domain Decomposition algorithm. Method "EFDD" uses the classical Enhanced Frequency Domain Decomposition algorithm.
+
+-   **plot : True or False, optional**
+Wether to plot or not the results. Defalut to False.
 
 **Returns**
 
 -   **fig: Figure**
 
-len(FreQ) matplotlib figures that contain four sub-plots: the extracted SDOF
-bell function, the autocorrelation function associated to the SDOF bell, the
-portion of the autocorrelation function used to calculate the results, and the
-results of the regression.
+Stabilisation diagram
 
 -   **Results: dictionary**
 
-Dictionary that contains the results in terms of modal properties.
-
-The dictionary is organised as follows:
-
--   Results['Frequencies'] = Freq: frequencies (undamped).
-
--   Results['Damping'] = Damp: damping.
-
--   Results['Mode Shapes'] = Fi.T: mode shapes.
+Dictionary of results
 
 References
 
