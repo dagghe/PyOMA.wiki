@@ -1,5 +1,28 @@
 # Function Description
 
+# pyOMA.MaC
+
+**MaC***(Fi1, Fi2):*
+
+This function returns the Modal Assurance Criterion (MAC) for two mode shape vectors.
+    
+If the input arrays are in the form (n,) (1D arrays) the output is a scalar, if the input are in the form (n,m) the output is a (m,m) matrix (MAC matrix).
+
+**Parameters**
+
+-   **Fi1: array (1D or 2D)**
+
+First mode shape vector (or matrix).
+
+-   **Fi2: array (1D or 2D)**
+
+Second mode shape vector (or matrix).
+
+**Returns**
+-   **MAC : float or (2D array)**
+
+Modal Assurance Criterion
+
 # pyOMA.SSIcovStaDiag
 
 **SSIcovStaDiag**(*data, fs, br, [ordmax=[None], lim=[(0.01,0.05,0.02,0.1)],
